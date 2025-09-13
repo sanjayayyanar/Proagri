@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriCare</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="home.css">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Inline Styles -->
+  <style>
+    .welcome-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: linear-gradient(135deg, #a5d6a7, #66bb6a);
+      color: #fff;
+      padding: 30px 25px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      z-index: 9999;
+      opacity: 0;
+      animation: popupFade 1.2s forwards;
+      font-family: 'Poppins', sans-serif;
+    }
+    .welcome-popup i {
+      font-size: 30px;
+      margin-bottom: 10px;
+      color: #fff;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes popupFade {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+      60% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+  /* Floating Chatbot Button */
+  .agri-chat-fab {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #4caf50;
+    border: none;
+    border-radius: 50%;
+    padding: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 1000;
+  }
+  .agri-chat-fab img {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Chat Window */
+  .chat-window {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 350px;
+    height: 450px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    overflow: hidden;
+    display: none; /* hidden by default */
+    z-index: 2000;
+    background: #fff;
+    animation: slideUp 0.3s ease-out;
+  }
+  .chat-window iframe {
+    width: 100%;
+    height: calc(100% - 40px); /* leave space for header */
+    border: none;
+  }
+  .chat-header {
+    background: #4caf50;
+    color: #fff;
+    padding: 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 40px;
+  }
+  .chat-header button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo"><i class="fa-solid fa-leaf animated-leaf"></i>AgriCare</div>
+    <ul class="nav-links">
+      <li class="active"><a href="#">Home</a></li>
+      <li><a href="diagno.html">Diagnose</a></li>
+      <li><a href="#">AgriLearn</a></li>
+      <li><a href="map.html">Fertilizer</a></li>
+    
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1><span>Smart Agriculture</span><br>Made Simple</h1>
+      <p>AI-powered crop disease diagnosis, weather insights, and agricultural support for Tamil Nadu farmers.</p>
+      <div class="hero-buttons">
+        <button class="btn primary">Start Diagnosis</button>
+        <button class="btn secondary">Report Issue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cards Section -->
+  <section class="cards-section">
+    <h2>Why Use This Portal?</h2>
+    <div class="cards-container">
+
+      <div class="card">
+        <img src="WhatsApp Image 2025-09-13 at 00.26.02_0d775bba.jpg" alt="Crop Disease">
+        <h3>Quick Disease Detection</h3>
+        <p>Upload a crop photo → Instantly know the disease & cure.</p>
+        <p class="extra">AI-powered accurate detection in seconds.</p>
+      </div>
+
+      <div class="card">
+        <img src="WhatsApp Image 2025-09-13 at 00.26.23_c0dda63b.jpg" alt="Fertilizer">
+        <h3>Fertilizer Recommendations</h3>
+        <p>Get the right fertilizer suggestions for better yield.</p>
+        <p class="extra">Personalized guidance for soil health.</p>
+      </div>
+
+      <div class="card">
+        <img src="WhatsApp Image 2025-09-13 at 00.26.43_caccf736.jpg" alt="Learning">
+        <h3>Farmer Guide</h3>
+        <p>Step-by-step tutorials for new farmers.</p>
+        <p class="extra">Easy to follow crop-growing tips.</p>
+      </div>
+
+      <div class="card">
+        <img src="WhatsApp Image 2025-09-13 at 00.27.00_de2be90e.jpg" alt="Shops">
+        <h3>Nearby Shops</h3>
+        <p>Find fertilizer shops with phone & location.</p>
+        <p class="extra">Trusted vendors at your fingertips.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2>What You’ll Get Here</h2>
+
+    <div class="feature-card">
+      <img src="WhatsApp Image 2025-09-13 at 00.26.02_0d775bba.jpg" alt="Crop Diagnosis">
+      <div class="feature-text">
+        <h3>Instant Crop Disease Diagnosis</h3>
+        <p>Upload a photo of your crop and instantly detect possible diseases. Get early warnings before it spreads across the field.</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="feature-card">
+      <img src="WhatsApp Image 2025-09-13 at 00.36.17_314c9730.jpg" alt="Fertilizer Suggestion">
+      <div class="feature-text">
+        <h3>Cure Methods & Fertilizer Suggestions</h3>
+        <p>Receive AI-powered recommendations for eco-friendly, cost-effective solutions.</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="feature-card">
+      <img src="WhatsApp Image 2025-09-13 at 00.37.21_8e5396e5.jpg" alt="Crop Guides">
+      <div class="feature-text">
+        <h3>Beginner-Friendly Crop Growing Guides</h3>
+        <p>Learn step-by-step methods from seed to harvest. Perfect for new farmers.</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="feature-card">
+      <img src="WhatsApp Image 2025-09-13 at 00.38.39_2235c485.jpg" alt="Fertilizer Shops">
+      <div class="feature-text">
+        <h3>Fertilizer Shop Locator</h3>
+        <p>Easily find nearby fertilizer shops with maps and contact details.</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="feature-card">
+      <img src="WhatsApp Image 2025-09-13 at 00.39.03_11c6f721.jpg" alt="Mobile Friendly">
+      <div class="feature-text">
+        <h3>Mobile-Friendly & Simple Interface</h3>
+        <p>Simple navigation, works smoothly on both mobile and desktop devices.</p>
+      </div>
+    </div>
+  </section>
+
+   <script type="module" defer>
+    import Chatbot from "https://cdn.n8nchatui.com/v1/embed.js";
+    Chatbot.init({
+      "n8nChatUrl": "https://sanjay21234.app.n8n.cloud/webhook/39782bc6-2495-4494-8e85-ff31fe3aa966/chat",
+      "metadata": {},
+      "theme": {
+        "button": {
+          "backgroundColor": "#4caf50",
+          "right": 20,
+          "bottom": 20,
+          "size": 50,
+          "iconColor": "#373434",
+          "customIconSrc": "https://www.svgrepo.com/show/339963/chat-bot.svg",
+          "customIconSize": 60,
+          "customIconBorderRadius": 30
+        },
+        "chatWindow": {
+          "title": "AgriCare Assistant",
+          "welcomeMessage": "🌱 Hello farmer! Ask me about crop diseases, fertilizers, and weather.",
+          "backgroundColor": "#dcf9e5",
+          "height": 600,
+          "width": 400
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
